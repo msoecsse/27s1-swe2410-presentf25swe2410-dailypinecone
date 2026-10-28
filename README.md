@@ -1,8 +1,8 @@
-# Please fill in the project title here
+# Tower Defense - Object Pool Pattern
 
 ## Authors
 
-Add first and last names of all team members here
+Mark Mangaran, Seth Hahn, Connor Thurber
 
 ## Build Instructions
 
