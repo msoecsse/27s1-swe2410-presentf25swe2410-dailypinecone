@@ -23,4 +23,8 @@ public class Projectile {
     public void deactivate() {
         active = false;
     }
+
+    public boolean isActive() {
+        return active;
+    }
 }
