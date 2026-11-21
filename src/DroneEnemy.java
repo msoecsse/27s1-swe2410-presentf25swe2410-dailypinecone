@@ -1,10 +1,8 @@
 public class DroneEnemy extends Enemy {
-    public DroneEnemy() {
+    public static final double HEALTH = 50;
+    public static final double SPEED = 120;
 
-    }
-
-    @Override
-    public void update(double dt) {
-
+    public DroneEnemy(Path path) {
+        super(path, HEALTH, SPEED);
     }
 }
