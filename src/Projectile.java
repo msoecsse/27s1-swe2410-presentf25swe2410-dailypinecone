@@ -7,6 +7,10 @@ public class Projectile {
     private Enemy target;
     private final ProjectilePool pool;
 
+    /**
+     * Constructor for a Projectile that assigned it to the ProjectilePool.
+     * @param pool the ProjectilePool the Projectile belongs to
+     */
     public Projectile(ProjectilePool pool) {
         this.pool = pool;
         reset();
@@ -29,8 +33,14 @@ public class Projectile {
         activate();
     }
 
+    /**
+     * Called once per frame in game loop to update the projectile.
+     * @param dt change in time
+     */
     public void update(double dt) {
-        if (!active) return;
+        if (!active) {
+            return;
+        }
 
         // If nothing left to hit, target died or already left the map
         if (target == null || !target.isAlive() || target.hasReachedEnd()) {
@@ -56,6 +66,9 @@ public class Projectile {
         y += (dy / distance) * step;
     }
 
+    /**
+     * Sets the Projectile as active.
+     */
     public void activate() {
         active = true;
     }
