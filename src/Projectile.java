@@ -4,20 +4,88 @@ public class Projectile {
     private double damage;
     private double speed;
     private boolean active;
+    private Enemy target;
+    private final ProjectilePool pool;
 
-    public Projectile() {
-
+    /**
+     * Constructor for a Projectile that assigned it to the ProjectilePool.
+     * @param pool the ProjectilePool the Projectile belongs to
+     */
+    public Projectile(ProjectilePool pool) {
+        this.pool = pool;
+        reset();
     }
 
+    /**
+     * Initializes and activates this projectile.
+     * @param x starting x position
+     * @param y starting y position
+     * @param target the target enemy
+     * @param damage the damage for the projectile
+     * @param speed the speed of the projectile
+     */
+    public void launch(double x, double y, Enemy target, double damage, double speed) {
+        this.x = x;
+        this.y = y;
+        this.target = target;
+        this.damage = damage;
+        this.speed = speed;
+        activate();
+    }
+
+    /**
+     * Called once per frame in game loop to update the projectile.
+     * @param dt change in time
+     */
     public void update(double dt) {
-        // TODO
+        if (!active) {
+            return;
+        }
+
+        // If nothing left to hit, target died or already left the map
+        if (target == null || !target.isAlive() || target.hasReachedEnd()) {
+            pool.release(this);
+            return;
+        }
+
+        // Updating distances
+        double dx = target.getX() - x;
+        double dy = target.getY() - y;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+        double step = speed * dt;
+
+        // Projectile hitting during this frame (prevents overshooting for large dt)
+        if (distance <= step) {
+            target.takeDamage(damage);
+            pool.release(this);
+            return;
+        }
+
+        // Updating position
+        x += (dx / distance) * step;
+        y += (dy / distance) * step;
     }
 
+    /**
+     * Sets the Projectile as active.
+     */
     public void activate() {
         active = true;
     }
 
+    /**
+     * Deactivates and resets every property of the projectile so nothing carries over.
+     */
     public void deactivate() {
+        reset();
+    }
+
+    private void reset() {
+        x = 0;
+        y = 0;
+        damage = 0;
+        speed = 0;
+        target = null;
         active = false;
     }
 

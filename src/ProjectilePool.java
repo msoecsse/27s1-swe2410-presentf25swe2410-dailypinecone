@@ -2,17 +2,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProjectilePool {
-    private List<Projectile> projectiles;
+    private final List<Projectile> projectiles;
     private final int poolSize = 100;
 
+    /**
+     * Creates an ProjectilePool object with a size of poolSize.
+     */
     public ProjectilePool() {
         projectiles = new ArrayList<>();
-
         for (int i = 0; i < poolSize; i++) {
-            projectiles.add(new Projectile());
+            projectiles.add(new Projectile(this));
         }
     }
 
+    /**
+     * Returns an inactive projectile (marking it as active after) or null if none are available.
+     * @return inactive projectile, or null if none are available
+     */
     public Projectile acquire() {
         for (Projectile projectile : projectiles) {
             if (!projectile.isActive()) {
@@ -23,7 +29,28 @@ public class ProjectilePool {
         return null;
     }
 
+    /**
+     * Releases/deactivates the given projectile so it can be reused.
+     * @param projectile the projectile that's being released
+     */
     public void release(Projectile projectile) {
-        projectile.deactivate();
+        // DeMorgan's Law for swapping if statement logic goes crazy
+        if (projectile != null && projectile.isActive()) {
+            projectile.deactivate();
+        }
+    }
+
+    public int getActiveCount() {
+        int count = 0;
+        for (Projectile projectile : projectiles) {
+            if (projectile.isActive()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public int getCapacity() {
+        return poolSize;
     }
 }
