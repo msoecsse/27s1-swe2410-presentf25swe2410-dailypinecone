@@ -1,6 +1,20 @@
-public class BasicTower extends Tower {
-    public BasicTower() {
 
+
+/**
+ * Basic Tower.
+ */
+public class BasicTower extends Tower {
+    private static final double ATTACK_RANGE = 300;
+    private static final double ATTACK_COOLDOWN = 1.0;
+    private static final double ATTACK_DAMAGE = 100;
+
+    /**
+     * Constructor.
+     * @param x
+     * @param y
+     */
+    public BasicTower(double x, double y) {
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/basicturret.png");
     }
 
     @Override

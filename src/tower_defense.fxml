@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="gamePane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller">
    <children>
-      <Text layoutX="385.0" layoutY="389.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PLACE HOLDER " textAlignment="CENTER">
+      <ImageView fitHeight="698.0" fitWidth="1280.0" layoutX="-1.0" pickOnBounds="true">
+         <image>
+            <Image url="@background/background.png" />
+         </image>
+      </ImageView>
+      <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Wave: ">
          <font>
-            <Font size="72.0" />
+            <Font size="25.0" />
          </font>
       </Text>
+      <Label fx:id="wave" layoutX="177.0" prefHeight="38.0" prefWidth="41.0" text="0">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Text layoutX="225.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Lives: ">
+         <font>
+            <Font size="25.0" />
+         </font>
+      </Text>
+      <Label fx:id="life" layoutX="291.0" prefHeight="38.0" prefWidth="41.0" text="0">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>
