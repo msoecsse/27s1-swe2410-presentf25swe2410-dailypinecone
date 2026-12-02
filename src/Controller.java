@@ -25,12 +25,6 @@ public class Controller implements Initializable {
     @FXML
     private Label wave;
 
-    /*
-     * Tower and Enemy Lists
-     */
-    private List<Tower> towers = new ArrayList<>();
-    private List<Enemy> enemies = new ArrayList<>();
-
     private Timeline gameTimeLine;
     private static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
@@ -47,12 +41,13 @@ public class Controller implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        GameManager gameManager = new GameManager();
+        GameManager gameManager = new GameManager(this, gamePane);
 
         // Set up timeline
         gameTimeLine = new Timeline();
         Duration duration = Duration.millis(MILLISECONDS_PER_STEP);
 
+        // Runs at the end of every frame
         EventHandler<ActionEvent> onStepEnd = (ActionEvent event) -> {
             gameManager.step();
         };
@@ -66,12 +61,12 @@ public class Controller implements Initializable {
         WaveManager waveManager = new WaveManager(Path.createDefaultPath(),3);
 
         // Temp placement
-        BasicTower tower = new BasicTower(115, 135);
-        towers.add(tower);
+        // BasicTower tower = new BasicTower(115, 135);
+        // towers.add(tower);
 
-        RailgunTower railgunTower = new RailgunTower( 260, 120);
+        // RailgunTower railgunTower = new RailgunTower( 260, 120);
 
-        gamePane.getChildren().add(tower.getTowerGraphic());
-        gamePane.getChildren().add(railgunTower.getTowerGraphic());
+        // gamePane.getChildren().add(tower.getTowerGraphic());
+        // gamePane.getChildren().add(railgunTower.getTowerGraphic());
     }
 }
