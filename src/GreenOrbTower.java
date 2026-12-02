@@ -12,7 +12,7 @@ public class GreenOrbTower extends Tower {
      * @param y
      */
     public GreenOrbTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/basicturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/greenorbturret.png");
     }
 
     @Override

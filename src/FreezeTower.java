@@ -12,7 +12,7 @@ public class FreezeTower extends Tower {
      * @param y
      */
     public FreezeTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/basicturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/freezeturret.png");
     }
 
     @Override

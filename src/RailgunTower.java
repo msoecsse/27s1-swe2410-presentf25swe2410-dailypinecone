@@ -13,7 +13,7 @@ public class RailgunTower extends Tower {
      * @param y
      */
     public RailgunTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/basicturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/railgunturret.png");
     }
 
     @Override
