@@ -1,7 +1,9 @@
 import javafx.scene.layout.Pane;
 
+/**
+ * Game Manager class.
+ */
 public class GameManager {
-
     //Variables that control game flow
     private int gameTick = 0;
     private boolean gameOver = false;
@@ -10,15 +12,26 @@ public class GameManager {
     private final Pane gamePane;
     private final Controller controller;
 
-    private TowerManager towerManager = new TowerManager();
+    // Tower and Enemy Managers
+    private TowerManager towerManager;
 
+    /**
+     * Game Manager Constructor.
+     * @param controller
+     * @param gamePane
+     */
     public GameManager(Controller controller, Pane gamePane){
         this.controller = controller;
         this.gamePane = gamePane;
+
+        this.towerManager = new TowerManager();
     }
 
+    /**
+     * Run game logic constantly.
+     */
     public void step(){
         gameTick++;
-        towerManager.step();
+        towerManager.step(gameTick);
     }
 }

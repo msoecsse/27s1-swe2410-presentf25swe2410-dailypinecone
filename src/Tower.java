@@ -3,17 +3,33 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Base Tower Class.
+ */
 public abstract class Tower {
     protected double x;
     protected double y;
     protected double attackRange;
     protected double attackCooldown;
     protected double attackDamage;
+
+    protected Enemy target;
+
+
     protected String file;
 
     private ImageView towerSprite;
     private Pane towerImageBox;
 
+    /**
+     * Tower Constructor.
+     * @param x
+     * @param y
+     * @param attackRange
+     * @param attackCooldown
+     * @param attackDamage
+     * @param file
+     */
     public Tower(double x, double y,
                  double attackRange, double attackCooldown, double attackDamage,
                  String file){
@@ -27,6 +43,10 @@ public abstract class Tower {
         createGraphics(file);
     }
 
+    /**
+     * Create tower graphics.
+     * @param filename
+     */
     private void createGraphics(String filename) {
         final int imageWidth = 200;
         towerSprite = new javafx.scene.image.ImageView(
@@ -38,11 +58,48 @@ public abstract class Tower {
         towerImageBox.getChildren().add(towerSprite);
     }
 
+    /**
+     * get tower graphic position.
+     * @return tower position.
+     */
     public Pane getTowerGraphic(){
         towerImageBox.setLayoutX(x);
         towerImageBox.setLayoutY(y);
         return towerImageBox;
     }
 
+    /**
+     * Tower attack.
+     * @param target
+     * @param pool
+     */
     public abstract void attack(Enemy target, ProjectilePool pool);
+
+    /**
+     * return current target.
+     * @return cureent target
+     */
+    public Enemy getTarget() {
+        return target;
+    }
+
+    /**
+     * Set target.
+     * @param target
+     */
+    public void setTarget(Enemy target){
+        this.target = target;
+    }
+
+    /**
+     * Check if an enemy is in range of tower.
+     * @param enemy
+     * @return if enemy is in range
+     */
+    public boolean isInRange(Enemy enemy){
+        double dx = x - enemy.getX();
+        double dy = y - enemy.getY();
+
+        return Math.pow(dx, 2) + Math.pow(dy, 2) <= Math.pow(attackRange, 2);
+    }
 }
