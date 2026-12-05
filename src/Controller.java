@@ -7,6 +7,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 import java.net.URL;
@@ -26,18 +29,13 @@ public class Controller implements Initializable {
     private Label wave;
 
     private Timeline gameTimeLine;
-    private static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
+    static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
     /*
      * Projectile pool
      */
     private ProjectilePool projectilePool = new ProjectilePool();
 
-    /*
-    * gameplay values
-     */
-    private int lifes = 3;
-    private int waves = 0;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -57,9 +55,6 @@ public class Controller implements Initializable {
         gameTimeLine.setCycleCount(Timeline.INDEFINITE);
         gameTimeLine.play();
 
-        Path path = new Path();
-        WaveManager waveManager = new WaveManager(Path.createDefaultPath(),3);
-
         // Temp placement
         // BasicTower tower = new BasicTower(115, 135);
         // towers.add(tower);
@@ -68,5 +63,26 @@ public class Controller implements Initializable {
 
         // gamePane.getChildren().add(tower.getTowerGraphic());
         // gamePane.getChildren().add(railgunTower.getTowerGraphic());
+    }
+    /**
+     * Refreshes the lives and wave labels.
+     */
+    public void updateHud(int lives, int waveNumber) {
+        life.setText(String.valueOf(Math.max(lives, 0)));
+        wave.setText(String.valueOf(waveNumber));
+    }
+
+    /**
+     * Stops the game and shows a game over message.
+     */
+    public void showGameOver() {
+        gameTimeLine.stop();
+
+        Text gameOver = new Text("GAME OVER");
+        gameOver.setFont(Font.font(96));
+        gameOver.setFill(Color.web("#ff2a2a"));
+        gameOver.setLayoutX(380);
+        gameOver.setLayoutY(380);
+        gamePane.getChildren().add(gameOver);
     }
 }

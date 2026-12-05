@@ -4,10 +4,6 @@ import java.util.Iterator;
 
 public class WaveManager {
 
-    /**
-     * TODO Implement waves, spawning, deletion, timing, speed, and other logic
-     */
-
     private static final double SPAWN_INTERVAL = 1.0;
 
     private static final double WAVE_DELAY = 4.0;          // seconds between waves
@@ -44,7 +40,7 @@ public class WaveManager {
         if (!waveActive) {
             waveDelayTimer += dt;
             // First wave starts immediately; later waves wait for WAVE_DELAY.
-            if (wave == 0 || waveDelayTimer >= WAVE_DELAY) {
+            if (waveDelayTimer >= WAVE_DELAY) {
                 startNextWave();
             }
             return;

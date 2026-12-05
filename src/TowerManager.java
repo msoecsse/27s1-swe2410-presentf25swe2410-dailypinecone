@@ -6,7 +6,11 @@ import java.util.List;
  */
 public class TowerManager {
     private List<Tower> towers = new ArrayList<>();
-    private List<Enemy> enemies = new ArrayList<>();
+    private List<Enemy> enemies;
+
+    public TowerManager(List<Enemy> enemies){
+        this.enemies = enemies;
+    }
 
     /**
      * Handle logic for each tower.
@@ -18,7 +22,8 @@ public class TowerManager {
 
             if(target == null ||
                     !target.isAlive() ||
-                    !tower.isInRange(target)){
+                    !tower.isInRange(target)||
+                    target.hasReachedEnd()){
                 target = findTarget(tower);
                 tower.setTarget(target);
             }

@@ -89,4 +89,7 @@ public abstract class Enemy {
     public void setSpeed(double speed){
         this.speed = speed;
     }
+
+    public abstract String getSpriteFile();
+
 }
