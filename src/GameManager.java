@@ -4,11 +4,15 @@ import javafx.scene.layout.Pane;
  * Game Manager class.
  */
 public class GameManager {
-    //Variables that control game flow
+    // Lives and DT
+    private static final int STARTING_LIVES = 3;
+    private static final double DT = Controller.MILLISECONDS_PER_STEP / 1000.0;
+
+    // Variables that control game flow
     private int gameTick = 0;
     private boolean gameOver = false;
 
-    //JavaFX objects
+    // JavaFX objects
     private final Pane gamePane;
     private final Controller controller;
 
@@ -17,9 +21,7 @@ public class GameManager {
     private final EnemyManager enemyManager;
     private final WaveManager waveManager;
 
-    private static final int STARTING_LIVES = 3;
-    private static final double DT = Controller.MILLISECONDS_PER_STEP / 1000.0;
-
+    private ProjectilePool projectilePool = new ProjectilePool();
 
     /**
      * Game Manager Constructor.
@@ -35,12 +37,17 @@ public class GameManager {
         Pane enemyLayer = new Pane();
         enemyLayer.setMouseTransparent(true);
         gamePane.getChildren().add(enemyLayer);
+
         this.enemyManager = new EnemyManager(waveManager, enemyLayer);
 
         // Towers search the same live list the WaveManager updates.
-        this.towerManager = new TowerManager(waveManager.getEnemies());
+        this.towerManager = new TowerManager(waveManager.getEnemies(), projectilePool, gamePane);
 
+        // Update hud for lives and wave
         controller.updateHud(waveManager.getLives(), waveManager.getWave());
+
+        // Current Temp Tower placement, will need to be moved to Controller
+        towerManager.addTower(new BasicTower(250, 250));
     }
 
     /**
@@ -49,11 +56,16 @@ public class GameManager {
     public void step(){
         if (!gameOver) {
             gameTick++;
+
+            // Step for Tower, enemy, and wave
             towerManager.step(gameTick);
             enemyManager.step();
             waveManager.update(DT);
 
+            // Update lives and wave
             controller.updateHud(waveManager.getLives(), waveManager.getWave());
+
+            // toggle game over
             if (waveManager.isGameOver()){
                 gameOver = true;
                 controller.showGameOver();

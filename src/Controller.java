@@ -13,8 +13,6 @@ import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.ResourceBundle;
 
 public class Controller implements Initializable {
@@ -31,14 +29,9 @@ public class Controller implements Initializable {
     private Timeline gameTimeLine;
     static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
-    /*
-     * Projectile pool
-     */
-    private ProjectilePool projectilePool = new ProjectilePool();
-
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        // Create Game Manager
         GameManager gameManager = new GameManager(this, gamePane);
 
         // Set up timeline
@@ -54,15 +47,6 @@ public class Controller implements Initializable {
         gameTimeLine.getKeyFrames().add(keyFrame);
         gameTimeLine.setCycleCount(Timeline.INDEFINITE);
         gameTimeLine.play();
-
-        // Temp placement
-        // BasicTower tower = new BasicTower(115, 135);
-        // towers.add(tower);
-
-        // RailgunTower railgunTower = new RailgunTower( 260, 120);
-
-        // gamePane.getChildren().add(tower.getTowerGraphic());
-        // gamePane.getChildren().add(railgunTower.getTowerGraphic());
     }
     /**
      * Refreshes the lives and wave labels.

@@ -1,3 +1,5 @@
+import javafx.scene.layout.Pane;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,25 +9,41 @@ import java.util.List;
 public class TowerManager {
     private List<Tower> towers = new ArrayList<>();
     private List<Enemy> enemies;
+    private ProjectilePool pool;
+    private Pane gamepane;
 
-    public TowerManager(List<Enemy> enemies){
+
+    public TowerManager(List<Enemy> enemies, ProjectilePool pool, Pane gamepane){
         this.enemies = enemies;
+        this.pool = pool;
+        this.gamepane = gamepane;
+    }
+
+    public void addTower(Tower tower){
+        towers.add(tower);
+        gamepane.getChildren().add(tower.getTowerGraphic());
     }
 
     /**
-     * Handle logic for each tower.
+     * Tower game logic
      * @param gameTick
      */
     public void step(int gameTick){
         for(Tower tower : towers) {
             Enemy target = tower.getTarget();
 
+            // Set enemy
             if(target == null ||
                     !target.isAlive() ||
                     !tower.isInRange(target)||
                     target.hasReachedEnd()){
                 target = findTarget(tower);
                 tower.setTarget(target);
+            }
+
+            // Attack based on tick and cooldown
+            if(gameTick % tower.getCooldown() == 0) {
+                tower.attack(target, pool);
             }
         }
     }

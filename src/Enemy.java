@@ -19,7 +19,6 @@ public abstract class Enemy {
         this.y = path.getY(0);
         this.waypointIndex = 1;
         this.reachedEnd = path.size() <= 1;
-
     }
 
     /**

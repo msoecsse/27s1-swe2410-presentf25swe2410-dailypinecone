@@ -12,10 +12,7 @@ public abstract class Tower {
     protected double attackRange;
     protected double attackCooldown;
     protected double attackDamage;
-
     protected Enemy target;
-
-
     protected String file;
 
     private ImageView towerSprite;
@@ -81,6 +78,10 @@ public abstract class Tower {
      */
     public Enemy getTarget() {
         return target;
+    }
+
+    public double getCooldown(){
+        return attackCooldown;
     }
 
     /**
