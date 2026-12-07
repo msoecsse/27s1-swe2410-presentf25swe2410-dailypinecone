@@ -42,7 +42,7 @@ public class TowerManager {
             }
 
             // Attack based on tick and cooldown
-            if(gameTick % tower.getCooldown() == 0) {
+            if(gameTick % tower.getCooldown() == 0 && target != null) {
                 tower.attack(target, pool);
             }
         }
