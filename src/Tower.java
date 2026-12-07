@@ -94,13 +94,29 @@ public abstract class Tower {
 
     /**
      * Check if an enemy is in range of tower.
-     * @param enemy
+     * @param enemy the enemy to check
      * @return if enemy is in range
      */
     public boolean isInRange(Enemy enemy){
-        double dx = x - enemy.getX();
-        double dy = y - enemy.getY();
+        double dx = getCenterX() - enemy.getX();
+        double dy = getCenterY() - enemy.getY();
 
         return Math.pow(dx, 2) + Math.pow(dy, 2) <= Math.pow(attackRange, 2);
+    }
+
+    /**
+     * Returns the x of the middle of the tower.
+     * @return x of the middle of the tower
+     */
+    public double getCenterX() {
+        return x + towerSprite.getBoundsInLocal().getWidth() / 2;
+    }
+
+    /**
+     * Returns the y of the middle of the tower.
+     * @return y of the middle of the tower
+     */
+    public double getCenterY() {
+        return y + towerSprite.getBoundsInLocal().getHeight() / 2;
     }
 }
