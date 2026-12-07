@@ -21,7 +21,7 @@ public class GameManager {
     private final EnemyManager enemyManager;
     private final WaveManager waveManager;
 
-    private ProjectilePool projectilePool = new ProjectilePool();
+    private ProjectilePool projectilePool;
 
     /**
      * Game Manager Constructor.
@@ -37,6 +37,11 @@ public class GameManager {
         Pane enemyLayer = new Pane();
         enemyLayer.setMouseTransparent(true);
         gamePane.getChildren().add(enemyLayer);
+
+        Pane projectileLayer = new Pane();
+        projectileLayer.setMouseTransparent(true);
+        gamePane.getChildren().add(projectileLayer);
+        this.projectilePool = new ProjectilePool(projectileLayer);
 
         this.enemyManager = new EnemyManager(waveManager, enemyLayer);
 
@@ -57,8 +62,9 @@ public class GameManager {
         if (!gameOver) {
             gameTick++;
 
-            // Step for Tower, enemy, and wave
+            // Step for Tower, projectile, enemy, and wave
             towerManager.step(gameTick);
+            projectilePool.update(DT);
             enemyManager.step();
             waveManager.update(DT);
 

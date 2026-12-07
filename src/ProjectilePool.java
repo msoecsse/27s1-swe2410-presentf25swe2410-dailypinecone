@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.layout.Pane;
 
 public class ProjectilePool {
     private final List<Projectile> projectiles;
@@ -8,10 +9,22 @@ public class ProjectilePool {
     /**
      * Creates an ProjectilePool object with a size of poolSize.
      */
-    public ProjectilePool() {
+    public ProjectilePool(Pane layer) {
         projectiles = new ArrayList<>();
         for (int i = 0; i < poolSize; i++) {
-            projectiles.add(new Projectile(this));
+            Projectile projectile = new Projectile(this);
+            projectiles.add(projectile);
+            layer.getChildren().add(projectile.getView());
+        }
+    }
+
+    /**
+     * Updates all the Projectiles in the ProjectilePool
+     * @param dt change in time
+     */
+    public void update(double dt) {
+        for (Projectile projectile : projectiles) {
+            projectile.update(dt);
         }
     }
 

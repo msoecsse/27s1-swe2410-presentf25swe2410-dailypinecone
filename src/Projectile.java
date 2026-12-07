@@ -1,3 +1,9 @@
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class Projectile {
     private double x;
     private double y;
@@ -6,6 +12,9 @@ public class Projectile {
     private boolean active;
     private Enemy target;
     private final ProjectilePool pool;
+    private static final double SIZE = 80;
+    private static final Map<String, Image> IMAGE_CACHE = new HashMap<>();
+    private final ImageView view = new ImageView();
 
     /**
      * Constructor for a Projectile that assigned it to the ProjectilePool.
@@ -13,6 +22,9 @@ public class Projectile {
      */
     public Projectile(ProjectilePool pool) {
         this.pool = pool;
+        view.setFitWidth(SIZE);
+        view.setPreserveRatio(true);
+        view.setMouseTransparent(true);
         reset();
     }
 
@@ -24,12 +36,15 @@ public class Projectile {
      * @param damage the damage for the projectile
      * @param speed the speed of the projectile
      */
-    public void launch(double x, double y, Enemy target, double damage, double speed) {
+    public void launch(double x, double y, Enemy target, double damage, double speed, String imagePath) {
         this.x = x;
         this.y = y;
         this.target = target;
         this.damage = damage;
         this.speed = speed;
+        view.setImage(IMAGE_CACHE.computeIfAbsent(imagePath, Image::new));
+        view.setVisible(true);
+        syncView();
         activate();
     }
 
@@ -64,6 +79,9 @@ public class Projectile {
         // Updating position
         x += (dx / distance) * step;
         y += (dy / distance) * step;
+
+        view.setRotate(Math.toDegrees(Math.atan2(dy, dx))); // since sprite points right
+        syncView();
     }
 
     /**
@@ -87,12 +105,17 @@ public class Projectile {
         speed = 0;
         target = null;
         active = false;
+        view.setVisible(false);
+    }
+
+    private void syncView() {
+        view.setLayoutX(x - view.getBoundsInLocal().getWidth() / 2);
+        view.setLayoutY(y - view.getBoundsInLocal().getHeight() / 2);
     }
 
     public boolean isActive() {
         return active;
     }
-
     public double getX() {
         return x;
     }
@@ -104,6 +127,9 @@ public class Projectile {
     }
     public double getSpeed() {
         return speed;
+    }
+    public ImageView getView() {
+        return view;
     }
     public void setX(double x) {
         this.x = x;

@@ -5,7 +5,8 @@ public class FreezeTower extends Tower {
     private static final double ATTACK_RANGE = 300;
     private static final double ATTACK_COOLDOWN = 25;
     private static final double ATTACK_DAMAGE = 75;
-    private static final double PROJECTILE_SPEED = 15;
+    private static final double PROJECTILE_SPEED = 300;
+    private static final String PROJECTILE_IMAGE = "file:images/freezeprojectile.png";
 
     /**
      * Constructor.
@@ -24,6 +25,10 @@ public class FreezeTower extends Tower {
     @Override
     public void attack(Enemy target, ProjectilePool pool) {
         Projectile projectile = pool.acquire();
-        projectile.launch(this.x, this.y, target, ATTACK_DAMAGE, PROJECTILE_SPEED);
+        if (projectile == null) {
+            return; // pool exhausted
+        }
+        projectile.launch(getCenterX(), getCenterY(), target,
+                ATTACK_DAMAGE, PROJECTILE_SPEED, PROJECTILE_IMAGE);
     }
 }
