@@ -45,7 +45,7 @@ public abstract class Tower {
      * @param filename
      */
     private void createGraphics(String filename) {
-        final int imageWidth = 200;
+        final int imageWidth = 100;
         towerSprite = new javafx.scene.image.ImageView(
                 new Image(filename)
         );

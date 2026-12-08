@@ -85,6 +85,7 @@ public class Controller implements Initializable {
         gameTimeLine.setCycleCount(Timeline.INDEFINITE);
         gameTimeLine.play();
     }
+
     /**
      * Refreshes the lives and wave labels.
      */
@@ -94,7 +95,7 @@ public class Controller implements Initializable {
     }
 
     /**
-     * Open Menu
+     * Open Menu.
      */
     public void openMenu(ActionEvent event){
         selectedLocation = (Button) event.getSource();
@@ -102,12 +103,13 @@ public class Controller implements Initializable {
     }
 
     /**
-     *
+     * Add tower into game field.
      */
     public void addTower(ActionEvent event){
+        final double offSet = 30;
         purchaseMenu.setVisible(false);
-        double x = selectedLocation.getLayoutX();
-        double y = selectedLocation.getLayoutY();
+        double x = selectedLocation.getLayoutX() - offSet;
+        double y = selectedLocation.getLayoutY() - offSet;
         final Node source = (Node) event.getSource();
         String type = source.getId();
         switch (type) {
