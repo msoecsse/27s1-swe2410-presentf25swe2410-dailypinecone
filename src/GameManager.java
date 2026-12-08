@@ -53,11 +53,19 @@ public class GameManager {
     }
 
     /**
-     * Add tower
+     * Add Tower.
      * @param tower
      */
     public void addTower(Tower tower){
         towerManager.addTower(tower);
+    }
+
+    /**
+     * Remove Tower.
+     * @param tower
+     */
+    public void removeTower(Tower tower) {
+        towerManager.removeTower(tower);
     }
 
     /**

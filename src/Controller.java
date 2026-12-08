@@ -5,7 +5,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
-
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.control.Label;
@@ -15,9 +14,15 @@ import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class, handles timeline and button logic.
+ */
 public class Controller implements Initializable {
+
     /*
      * Java FX elements
      */
@@ -31,7 +36,9 @@ public class Controller implements Initializable {
     @FXML
     private AnchorPane purchaseMenu;
 
-    // Tower Locations
+    /*
+     * Tower Locations
+     */
     @FXML
     private Button towerLoc1;
     @FXML
@@ -51,7 +58,9 @@ public class Controller implements Initializable {
 
     private Button selectedLocation;
 
-    // Spawn Tower type
+    /*
+     * Tower spawn type
+     */
     @FXML
     private Button basic;
     @FXML
@@ -64,7 +73,12 @@ public class Controller implements Initializable {
     private GameManager gameManager;
 
     private Timeline gameTimeLine;
-    static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
+    private static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
+
+    /*
+     * Tower map
+     */
+    private Map<Button, Tower> placedTowers = new HashMap<>();
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -87,7 +101,9 @@ public class Controller implements Initializable {
     }
 
     /**
-     * Refreshes the lives and wave labels.
+     * Refreshes lives and wave numbers.
+     * @param lives
+     * @param waveNumber
      */
     public void updateHud(int lives, int waveNumber) {
         life.setText(String.valueOf(Math.max(lives, 0)));
@@ -95,7 +111,8 @@ public class Controller implements Initializable {
     }
 
     /**
-     * Open Menu.
+     * Open menu, when tower placement button is pressed.
+     * @param event
      */
     public void openMenu(ActionEvent event){
         selectedLocation = (Button) event.getSource();
@@ -103,42 +120,75 @@ public class Controller implements Initializable {
     }
 
     /**
-     * Add tower into game field.
+     * Add tower to game pane.
+     * @param event
      */
     public void addTower(ActionEvent event){
         final double offSet = 30;
+
+        // Disable menu
         purchaseMenu.setVisible(false);
+
+        // Get x and y position of button - offset
         double x = selectedLocation.getLayoutX() - offSet;
         double y = selectedLocation.getLayoutY() - offSet;
+
+        // Get choosen tower type
         final Node source = (Node) event.getSource();
         String type = source.getId();
+
+        // Create empty tower
+        Tower newTower = null;
+
+        // Set based on button pressed for tower selection
         switch (type) {
             case "basic":
-                gameManager.addTower(new BasicTower(x, y));
-                return;
+                newTower = new BasicTower(x, y);
+                break;
             case "ice":
-                gameManager.addTower(new FreezeTower(x, y));
-                return;
+                newTower = new FreezeTower(x, y);
+                break;
             case "greenOrb":
-                gameManager.addTower(new GreenOrbTower(x, y));
-                return;
+                newTower = new GreenOrbTower(x, y);
+                break;
             case "railGun":
-                gameManager.addTower(new RailgunTower(x, y));
-                return;
+                newTower = new RailgunTower(x, y);
+                break;
         }
+
+        if (newTower == null){
+            return;
+        }
+
+        // Get old tower
+        Tower oldTower = placedTowers.get(selectedLocation);
+
+        // If exists, remove
+        if (oldTower != null){
+            gameManager.removeTower(oldTower);
+        }
+
+        // Place new tower in place
+        gameManager.addTower(newTower);
+
+        // Add tower to hashmap
+        placedTowers.put(selectedLocation, newTower);
     }
 
     /**
      * Stops the game and shows a game over message.
      */
     public void showGameOver() {
+        final int fontNumber = 96;
+        final int dimensions = 380;
+
         gameTimeLine.stop();
 
         Text gameOver = new Text("GAME OVER");
-        gameOver.setFont(Font.font(96));
+        gameOver.setFont(Font.font(fontNumber));
         gameOver.setFill(Color.web("#ff2a2a"));
-        gameOver.setLayoutX(380);
-        gameOver.setLayoutY(380);
+        gameOver.setLayoutX(dimensions);
+        gameOver.setLayoutY(dimensions);
         gamePane.getChildren().add(gameOver);
     }
 }

@@ -24,6 +24,11 @@ public class TowerManager {
         gamepane.getChildren().add(tower.getTowerGraphic());
     }
 
+    public void removeTower(Tower tower){
+        towers.remove(tower);
+        gamepane.getChildren().remove(tower.getTowerGraphic());
+    }
+
     /**
      * Tower game logic
      * @param gameTick

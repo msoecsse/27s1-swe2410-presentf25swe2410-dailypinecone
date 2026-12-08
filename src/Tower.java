@@ -46,13 +46,19 @@ public abstract class Tower {
      */
     private void createGraphics(String filename) {
         final int imageWidth = 100;
+
         towerSprite = new javafx.scene.image.ImageView(
                 new Image(filename)
         );
+
         towerSprite.setPreserveRatio(true);
         towerSprite.setFitWidth(imageWidth);
+
         towerImageBox = new VBox();
         towerImageBox.getChildren().add(towerSprite);
+
+        // Allows it so players can click on box underneath
+        towerImageBox.setMouseTransparent(true);
     }
 
     /**
