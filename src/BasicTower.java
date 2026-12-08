@@ -5,9 +5,9 @@
 public class BasicTower extends Tower {
     private static final double ATTACK_RANGE = 300;
     private static final double ATTACK_COOLDOWN = 30;
-    private static final double ATTACK_DAMAGE = 100;
+    private static final double ATTACK_DAMAGE = 20;
     private static final double PROJECTILE_SPEED = 200;
-    private static final String PROJECTILE_IMAGE = "file:images/basicprojectile.png";
+    private static final String PROJECTILE_IMAGE = "file:src/images/basicprojectile.png";
 
     /**
      * Constructor.
@@ -15,7 +15,7 @@ public class BasicTower extends Tower {
      * @param y
      */
     public BasicTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/basicturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/basicturret.png");
     }
 
 

@@ -2,11 +2,11 @@
  * Green Orb tower
  */
 public class GreenOrbTower extends Tower {
-    private static final double ATTACK_RANGE = 300;
+    private static final double ATTACK_RANGE = 500;
     private static final double ATTACK_COOLDOWN = 90;
-    private static final double ATTACK_DAMAGE = 200;
-    private static final double PROJECTILE_SPEED = 150;
-    private static final String PROJECTILE_IMAGE = "file:images/greenorbprojectile.png";
+    private static final double ATTACK_DAMAGE = 50;
+    private static final double PROJECTILE_SPEED = 300;
+    private static final String PROJECTILE_IMAGE = "file:src/images/greenorbprojectile.png";
 
     /**
      * Constructor.
@@ -14,7 +14,7 @@ public class GreenOrbTower extends Tower {
      * @param y
      */
     public GreenOrbTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/greenorbturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/greenorbturret.png");
     }
 
     /**

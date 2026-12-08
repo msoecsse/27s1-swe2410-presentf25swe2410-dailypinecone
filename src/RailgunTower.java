@@ -5,9 +5,9 @@
 public class RailgunTower extends Tower {
     private static final double ATTACK_RANGE = 500;
     private static final double ATTACK_COOLDOWN = 180;
-    private static final double ATTACK_DAMAGE = 300;
+    private static final double ATTACK_DAMAGE = 100;
     private static final double PROJECTILE_SPEED = 600;
-    private static final String PROJECTILE_IMAGE = "file:images/railgunprojectile.png";
+    private static final String PROJECTILE_IMAGE = "file:src/images/railgunprojectile.png";
 
     /**
      * Constructor.
@@ -15,7 +15,7 @@ public class RailgunTower extends Tower {
      * @param y
      */
     public RailgunTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/railgunturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/railgunturret.png");
     }
 
     /**

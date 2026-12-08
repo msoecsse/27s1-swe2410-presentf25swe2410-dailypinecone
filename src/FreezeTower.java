@@ -4,9 +4,9 @@
 public class FreezeTower extends Tower {
     private static final double ATTACK_RANGE = 300;
     private static final double ATTACK_COOLDOWN = 25;
-    private static final double ATTACK_DAMAGE = 75;
+    private static final double ATTACK_DAMAGE = 30;
     private static final double PROJECTILE_SPEED = 300;
-    private static final String PROJECTILE_IMAGE = "file:images/freezeprojectile.png";
+    private static final String PROJECTILE_IMAGE = "file:src/images/freezeprojectile.png";
 
     /**
      * Constructor.
@@ -14,7 +14,7 @@ public class FreezeTower extends Tower {
      * @param y
      */
     public FreezeTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:images/freezeturret.png");
+        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/freezeturret.png");
     }
 
     /**

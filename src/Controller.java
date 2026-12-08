@@ -2,6 +2,8 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 
 import javafx.animation.KeyFrame;
@@ -26,13 +28,48 @@ public class Controller implements Initializable {
     @FXML
     private Label wave;
 
+    @FXML
+    private AnchorPane purchaseMenu;
+
+    // Tower Locations
+    @FXML
+    private Button towerLoc1;
+    @FXML
+    private Button towerLoc2;
+    @FXML
+    private Button towerLoc3;
+    @FXML
+    private Button towerLoc4;
+    @FXML
+    private Button towerLoc5;
+    @FXML
+    private Button towerLoc6;
+    @FXML
+    private Button towerLoc7;
+    @FXML
+    private Button towerLoc8;
+
+    private Button selectedLocation;
+
+    // Spawn Tower type
+    @FXML
+    private Button basic;
+    @FXML
+    private Button ice;
+    @FXML
+    private Button greenOrb;
+    @FXML
+    private Button railGun;
+
+    private GameManager gameManager;
+
     private Timeline gameTimeLine;
     static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // Create Game Manager
-        GameManager gameManager = new GameManager(this, gamePane);
+        gameManager = new GameManager(this, gamePane);
 
         // Set up timeline
         gameTimeLine = new Timeline();
@@ -54,6 +91,39 @@ public class Controller implements Initializable {
     public void updateHud(int lives, int waveNumber) {
         life.setText(String.valueOf(Math.max(lives, 0)));
         wave.setText(String.valueOf(waveNumber));
+    }
+
+    /**
+     * Open Menu
+     */
+    public void openMenu(ActionEvent event){
+        selectedLocation = (Button) event.getSource();
+        purchaseMenu.setVisible(true);
+    }
+
+    /**
+     *
+     */
+    public void addTower(ActionEvent event){
+        purchaseMenu.setVisible(false);
+        double x = selectedLocation.getLayoutX();
+        double y = selectedLocation.getLayoutY();
+        final Node source = (Node) event.getSource();
+        String type = source.getId();
+        switch (type) {
+            case "basic":
+                gameManager.addTower(new BasicTower(x, y));
+                return;
+            case "ice":
+                gameManager.addTower(new FreezeTower(x, y));
+                return;
+            case "greenOrb":
+                gameManager.addTower(new GreenOrbTower(x, y));
+                return;
+            case "railGun":
+                gameManager.addTower(new RailgunTower(x, y));
+                return;
+        }
     }
 
     /**

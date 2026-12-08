@@ -50,9 +50,14 @@ public class GameManager {
 
         // Update hud for lives and wave
         controller.updateHud(waveManager.getLives(), waveManager.getWave());
+    }
 
-        // Current Temp Tower placement, will need to be moved to Controller
-        towerManager.addTower(new BasicTower(250, 250));
+    /**
+     * Add tower
+     * @param tower
+     */
+    public void addTower(Tower tower){
+        towerManager.addTower(tower);
     }
 
     /**
