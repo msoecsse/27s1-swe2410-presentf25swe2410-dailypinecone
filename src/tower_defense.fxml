@@ -38,14 +38,14 @@
                   <Font size="26.0" />
                </font>
             </Label>
-            <Button fx:id="towerLoc1" layoutX="175.0" layoutY="189.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
-            <Button fx:id="towerLoc2" layoutX="332.0" layoutY="255.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
+            <Button fx:id="towerLoc1" layoutX="185.0" layoutY="235.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
+            <Button fx:id="towerLoc2" layoutX="345.0" layoutY="235.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
             <Button fx:id="towerLoc3" layoutX="515.0" layoutY="518.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
-            <Button fx:id="towerLoc4" layoutX="757.0" layoutY="518.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
+            <Button fx:id="towerLoc4" layoutX="789.0" layoutY="518.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
             <Button fx:id="towerLoc5" layoutX="993.0" layoutY="189.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
-            <Button fx:id="towerLoc6" layoutX="993.0" layoutY="371.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
+            <Button fx:id="towerLoc6" layoutX="993.0" layoutY="388.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
             <Button fx:id="towerLoc7" layoutX="993.0" layoutY="544.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
-            <Button fx:id="towerLoc8" layoutX="306.0" layoutY="478.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
+            <Button fx:id="towerLoc8" layoutX="319.0" layoutY="466.0" mnemonicParsing="false" onAction="#openMenu" opacity="0.7" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: green;" />
          </children>
       </AnchorPane>
       <AnchorPane fx:id="purchaseMenu" layoutX="200.0" layoutY="100.0" prefHeight="200.0" prefWidth="200.0" visible="false">
