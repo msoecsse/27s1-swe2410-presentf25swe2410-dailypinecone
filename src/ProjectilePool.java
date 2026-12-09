@@ -31,7 +31,7 @@ public class ProjectilePool {
     }
 
     /**
-     * Updates all the Projectiles in the ProjectilePool
+     * Updates all the Projectiles in the ProjectilePool.
      * @param dt change in time
      */
     public void update(double dt) {
@@ -65,6 +65,10 @@ public class ProjectilePool {
         }
     }
 
+    /**
+     * Returns the active number of Projectiles in the ProjectilePool.
+     * @return the active number of Projectiles in the ProjectilePool
+     */
     public int getActiveCount() {
         int count = 0;
         for (Projectile projectile : projectiles) {

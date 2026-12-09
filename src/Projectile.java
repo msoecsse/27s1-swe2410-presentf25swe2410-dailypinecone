@@ -45,8 +45,10 @@ public class Projectile {
      * @param target the target enemy
      * @param damage the damage for the projectile
      * @param speed the speed of the projectile
+     * @param imagePath the path to the projectile sprite
      */
-    public void launch(double x, double y, Enemy target, double damage, double speed, String imagePath) {
+    public void launch(double x, double y, Enemy target,
+                       double damage, double speed, String imagePath) {
         this.x = x;
         this.y = y;
         this.target = target;
