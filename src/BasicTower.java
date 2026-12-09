@@ -1,3 +1,9 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
 
 /**
  * Basic Tower.
@@ -15,7 +21,11 @@ public class BasicTower extends Tower {
      * @param y
      */
     public BasicTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/basicturret.png");
+        super(x, y,
+                ATTACK_RANGE,
+                ATTACK_COOLDOWN,
+                ATTACK_DAMAGE,
+                "file:src/images/basicturret.png");
     }
 
 

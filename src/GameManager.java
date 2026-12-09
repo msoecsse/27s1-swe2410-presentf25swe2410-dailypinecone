@@ -1,3 +1,10 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
+
 import javafx.scene.layout.Pane;
 
 /**
@@ -53,7 +60,7 @@ public class GameManager {
     }
 
     /**
-     * Add Tower.
+     * Add tower.
      * @param tower
      */
     public void addTower(Tower tower){

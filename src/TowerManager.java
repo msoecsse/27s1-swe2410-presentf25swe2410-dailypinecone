@@ -1,5 +1,12 @@
-import javafx.scene.layout.Pane;
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
 
+
+import javafx.scene.layout.Pane;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,25 +19,38 @@ public class TowerManager {
     private ProjectilePool pool;
     private Pane gamepane;
 
-
+    /**
+     * Tower manaager constructor.
+     * @param enemies
+     * @param pool
+     * @param gamepane
+     */
     public TowerManager(List<Enemy> enemies, ProjectilePool pool, Pane gamepane){
         this.enemies = enemies;
         this.pool = pool;
         this.gamepane = gamepane;
     }
 
+    /**
+     * Add tower to game.
+     * @param tower
+     */
     public void addTower(Tower tower){
         towers.add(tower);
         gamepane.getChildren().add(tower.getTowerGraphic());
     }
 
+    /**
+     * Remove tower from game.
+     * @param tower
+     */
     public void removeTower(Tower tower){
         towers.remove(tower);
         gamepane.getChildren().remove(tower.getTowerGraphic());
     }
 
     /**
-     * Tower game logic
+     * Tower game logic.
      * @param gameTick
      */
     public void step(int gameTick){

@@ -1,3 +1,10 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
+
 public class TankEnemy extends Enemy {
     public static final double HEALTH = 250;
     public static final double SPEED = 45;

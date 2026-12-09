@@ -1,3 +1,9 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
 
 public abstract class Enemy {
     protected double x;

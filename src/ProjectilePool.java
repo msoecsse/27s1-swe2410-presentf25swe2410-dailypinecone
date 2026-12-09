@@ -1,3 +1,10 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
+
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.layout.Pane;

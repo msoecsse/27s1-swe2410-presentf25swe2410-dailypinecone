@@ -1,5 +1,12 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
+
 /**
- * Green Orb tower
+ * Green Orb tower.
  */
 public class GreenOrbTower extends Tower {
     private static final double ATTACK_RANGE = 500;
@@ -14,7 +21,11 @@ public class GreenOrbTower extends Tower {
      * @param y
      */
     public GreenOrbTower(double x, double y) {
-        super(x, y, ATTACK_RANGE, ATTACK_COOLDOWN, ATTACK_DAMAGE, "file:src/images/greenorbturret.png");
+        super(x, y,
+                ATTACK_RANGE,
+                ATTACK_COOLDOWN,
+                ATTACK_DAMAGE,
+                "file:src/images/greenorbturret.png");
     }
 
     /**

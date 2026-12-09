@@ -1,3 +1,10 @@
+/*
+ * Course: SWE-2410-131
+ * Date: 12/8/26
+ * Project: Tower Defense Object Pool
+ * Names: Connor, Mark, Seth
+ */
+
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -22,6 +29,10 @@ import java.util.ResourceBundle;
  * Controller class, handles timeline and button logic.
  */
 public class Controller implements Initializable {
+    /**
+     * Milliseconds per step.
+     */
+    public static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
     /*
      * Java FX elements
@@ -73,7 +84,6 @@ public class Controller implements Initializable {
     private GameManager gameManager;
 
     private Timeline gameTimeLine;
-    private static final double MILLISECONDS_PER_STEP = 1000.0 / 30;
 
     /*
      * Tower map
