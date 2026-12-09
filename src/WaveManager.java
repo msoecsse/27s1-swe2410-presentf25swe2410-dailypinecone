@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
 
+/**
+ * Manager in charge of each wave/spawning.
+ */
 public class WaveManager {
 
     private static final double SPAWN_INTERVAL = 1.0;
@@ -24,45 +27,54 @@ public class WaveManager {
     private int wave = 0;
     private int spawnedThisWave = 0;
     private int enemiesInWave = 0;
-    private int enemiesKilled = 0;
     private double spawnTimer = 0;
     private double waveDelayTimer = 0;
     private boolean waveActive = false;
 
+    /**
+     * Wave Manager constructor.
+     * @param path Path the enemies must follow
+     * @param startingLives the amount of lives of the player
+     */
     public WaveManager(Path path, int startingLives) {
         this.path = path;
         this.lives = startingLives;
     }
 
+    /**
+     * Updating the state of the game.
+     * @param dt time
+     */
     public void update(double dt) {
-        if (isGameOver()) {
-            return;
+        if (!isGameOver()) {
+            updateSpawning(dt);
+            updateEnemies(dt);
         }
-
-        updateSpawning(dt);
-        updateEnemies(dt);
     }
 
+    /**
+     * Updates the spawning of the enemies.
+     * @param dt time
+     */
     private void updateSpawning(double dt) {
-        if (!waveActive) {
+        if (waveActive) {
+            if (spawnedThisWave < enemiesInWave) {
+                spawnTimer += dt;
+                if (spawnTimer >= SPAWN_INTERVAL) {
+                    spawnTimer -= SPAWN_INTERVAL;
+                    spawnEnemy();
+                }
+            } else if (enemies.isEmpty()) {
+                // Everything spawned and everything cleared.
+                waveActive = false;
+                waveDelayTimer = 0;
+            }
+        } else {
             waveDelayTimer += dt;
             // First wave starts immediately; later waves wait for WAVE_DELAY.
             if (waveDelayTimer >= WAVE_DELAY) {
                 startNextWave();
             }
-            return;
-        }
-
-        if (spawnedThisWave < enemiesInWave) {
-            spawnTimer += dt;
-            if (spawnTimer >= SPAWN_INTERVAL) {
-                spawnTimer -= SPAWN_INTERVAL;
-                spawnEnemy();
-            }
-        } else if (enemies.isEmpty()) {
-            // Everything spawned and everything cleared.
-            waveActive = false;
-            waveDelayTimer = 0;
         }
     }
 
@@ -88,7 +100,6 @@ public class WaveManager {
             enemy.update(dt);
 
             if (!enemy.isAlive()) {
-                enemiesKilled++;
                 it.remove();
             } else if (enemy.hasReachedEnd()) {
                 lives--;
@@ -97,7 +108,10 @@ public class WaveManager {
         }
     }
 
-    /** Live list of active enemies. Towers read this to find targets. */
+    /**
+     * Live list of active enemies. Towers read this to find targets.
+     * @return list of enemies
+     */
     public List<Enemy> getEnemies() {
         return enemies;
     }
@@ -110,9 +124,6 @@ public class WaveManager {
         return wave;
     }
 
-    public int getEnemiesKilled() {
-        return enemiesKilled;
-    }
 
     public boolean isGameOver() {
         return lives <= 0;

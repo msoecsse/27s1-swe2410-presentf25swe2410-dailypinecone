@@ -14,6 +14,9 @@ import javafx.scene.shape.Rectangle;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Enemy View class updating and maintaining the images of the enemy class.
+ */
 public class EnemyView {
     private static final double SPRITE_SIZE = 70;
     private static final double BAR_WIDTH = 50;
@@ -26,6 +29,10 @@ public class EnemyView {
     private final Group node = new Group();
     private final Rectangle healthFill;
 
+    /**
+     * EnemyView constructor.
+     * @param enemy the kind of enemy
+     */
     public EnemyView(Enemy enemy) {
         this.enemy = enemy;
 
@@ -40,9 +47,13 @@ public class EnemyView {
         }
 
         // Health bar
-        double barY = -SPRITE_SIZE / 2 - 12;
+        final int twelve = 12;
+        final int fifteen = 15;
+        final int twentyFive = 25;
+        final double pointEightFive = .85;
+        double barY = -SPRITE_SIZE / 2 - twelve;
         Rectangle healthTrack = new Rectangle(-BAR_WIDTH / 2, barY, BAR_WIDTH, BAR_HEIGHT);
-        healthTrack.setFill(Color.rgb(15, 15, 25, 0.85));
+        healthTrack.setFill(Color.rgb(fifteen, fifteen, twentyFive, pointEightFive));
 
         healthFill = new Rectangle(-BAR_WIDTH / 2, barY, BAR_WIDTH, BAR_HEIGHT);
         healthFill.setFill(Color.web("#00f0ff"));
@@ -51,6 +62,9 @@ public class EnemyView {
         update();
     }
 
+    /**
+     * Running every frame.
+     */
     public void update() {
         node.setLayoutX(enemy.getX());
         node.setLayoutY(enemy.getY());

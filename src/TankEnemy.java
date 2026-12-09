@@ -5,11 +5,24 @@
  * Names: Connor, Mark, Seth
  */
 
+/**
+ * Tank Enemy class.
+ */
 public class TankEnemy extends Enemy {
+    /**
+     * Health of the tank.
+     */
     public static final double HEALTH = 250;
+    /**
+     * Speed of tank.
+     */
     public static final double SPEED = 45;
     private static final String SPRITE_FILE = "file:src/images/enemytank.png";
 
+    /**
+     * Tank constructor with path.
+     * @param path path of the board the tank travels on
+     */
     public TankEnemy(Path path) {
         super(path, HEALTH, SPEED);
     }

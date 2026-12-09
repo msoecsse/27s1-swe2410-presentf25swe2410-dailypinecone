@@ -5,6 +5,9 @@
  * Names: Connor, Mark, Seth
  */
 
+/**
+ * Enemy abstract class that other concrete enemies will implement from.
+ */
 public abstract class Enemy {
     protected double x;
     protected double y;
@@ -28,7 +31,7 @@ public abstract class Enemy {
     }
 
     /**
-     * Moving enemy closer to each way point
+     * Moving enemy closer to each way point.
      * @param dt distance traveled
      */
     public void update(double dt){
@@ -58,6 +61,10 @@ public abstract class Enemy {
         }
     }
 
+    /**
+     * Enemy taking damage from a projectile.
+     * @param damage damage taken from projectile
+     */
     public void takeDamage(double damage) {
         health = Math.max(health - damage, 0);
     }
@@ -66,6 +73,10 @@ public abstract class Enemy {
         return health > 0;
     }
 
+    /**
+     * Getter for if the enemy is at the end of the road.
+     * @return update on if they have reached it
+     */
     public boolean hasReachedEnd(){
         return reachedEnd;
     }
@@ -86,15 +97,11 @@ public abstract class Enemy {
         return maxHealth;
     }
 
-    public double getSpeed(){
-        return speed;
-    }
 
-    //For freeze tower if we get to it idk
-    public void setSpeed(double speed){
-        this.speed = speed;
-    }
-
+    /**
+     * For returning the name of the sprite file of enemy.
+     * @return the location of the sprite file
+     */
     public abstract String getSpriteFile();
 
 }

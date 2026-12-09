@@ -14,17 +14,28 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Enemy Manager class that manages all enemy related ideas.
+ */
 public class EnemyManager {
     private final WaveManager waveManager;
     private final Pane enemyLayer;
     private final Map<Enemy, EnemyView> views = new HashMap<>();
 
+    /**
+     * Enemy manager constructor.
+     * @param waveManager Instantiating a wave manager
+     * @param enemyLayer Instantiating an enemy layer pane
+     */
     public EnemyManager(WaveManager waveManager, Pane enemyLayer) {
         this.waveManager = waveManager;
         this.enemyLayer = enemyLayer;
     }
 
-    //Call once per frame
+
+    /**
+     * Step called once per frame.
+     */
     public void step() {
         List<Enemy> active = waveManager.getEnemies();
         // New enemies get a graphic.
