@@ -11,6 +11,9 @@ import javafx.scene.image.ImageView;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Projectile class that handles launching itself, resetting itself, and updating itself.
+ */
 public class Projectile {
     private double x;
     private double y;

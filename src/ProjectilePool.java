@@ -9,12 +9,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.layout.Pane;
 
+/**
+ * ProjectilePool representing the ObjectPool that handles Projectile
+ * acquisition and releasing.
+ */
 public class ProjectilePool {
     private final List<Projectile> projectiles;
     private final int poolSize = 100;
 
     /**
      * Creates an ProjectilePool object with a size of poolSize.
+     * @param layer Pane for the projectiles to be added to
      */
     public ProjectilePool(Pane layer) {
         projectiles = new ArrayList<>();
