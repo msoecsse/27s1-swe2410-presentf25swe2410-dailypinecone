@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import javafx.scene.Group;
 import javafx.scene.image.Image;
@@ -15,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Enemy View class updating and maintaining the images of the enemy class.
+ * Classes.Enemy View class updating and maintaining the images of the enemy class.
  */
 public class EnemyView {
     private static final double SPRITE_SIZE = 70;
@@ -30,7 +32,7 @@ public class EnemyView {
     private final Rectangle healthFill;
 
     /**
-     * EnemyView constructor.
+     * Classes.EnemyView constructor.
      * @param enemy the kind of enemy
      */
     public EnemyView(Enemy enemy) {

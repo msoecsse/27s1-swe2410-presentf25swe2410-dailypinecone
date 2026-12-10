@@ -10,6 +10,7 @@
     </content>
     <orderEntry type="jdk" jdkName="25" jdkType="JavaSDK" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="library" exported="" name="javafx" level="application" />
+    <orderEntry type="library" name="javafx" level="application" />
+    <orderEntry type="library" exported="" name="JavaFX.4" level="application" />
   </component>
 </module>

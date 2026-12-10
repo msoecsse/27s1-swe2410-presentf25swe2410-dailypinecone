@@ -1,16 +1,18 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.layout.Pane;
 
 /**
- * ProjectilePool representing the ObjectPool that handles Projectile
+ * Classes.ProjectilePool representing the ObjectPool that handles Classes.Projectile
  * acquisition and releasing.
  */
 public class ProjectilePool {
@@ -18,7 +20,7 @@ public class ProjectilePool {
     private final int poolSize = 100;
 
     /**
-     * Creates an ProjectilePool object with a size of poolSize.
+     * Creates an Classes.ProjectilePool object with a size of poolSize.
      * @param layer Pane for the projectiles to be added to
      */
     public ProjectilePool(Pane layer) {
@@ -31,7 +33,7 @@ public class ProjectilePool {
     }
 
     /**
-     * Updates all the Projectiles in the ProjectilePool.
+     * Updates all the Projectiles in the Classes.ProjectilePool.
      * @param dt change in time
      */
     public void update(double dt) {
@@ -66,8 +68,8 @@ public class ProjectilePool {
     }
 
     /**
-     * Returns the active number of Projectiles in the ProjectilePool.
-     * @return the active number of Projectiles in the ProjectilePool
+     * Returns the active number of Projectiles in the Classes.ProjectilePool.
+     * @return the active number of Projectiles in the Classes.ProjectilePool
      */
     public int getActiveCount() {
         int count = 0;

@@ -1,12 +1,14 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
 
+package classes;
+
 /**
- * Freeze Tower.
+ * Freeze Classes.Tower.
  */
 public class FreezeTower extends Tower {
     private static final double ATTACK_RANGE = 300;

@@ -1,12 +1,14 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
 
+package classes;
+
 /**
- * Enemy abstract class that other concrete enemies will implement from.
+ * Classes.Enemy abstract class that other concrete enemies will implement from.
  */
 public abstract class Enemy {
     protected double x;
@@ -62,7 +64,7 @@ public abstract class Enemy {
     }
 
     /**
-     * Enemy taking damage from a projectile.
+     * Classes.Enemy taking damage from a projectile.
      * @param damage damage taken from projectile
      */
     public void takeDamage(double damage) {

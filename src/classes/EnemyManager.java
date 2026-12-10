@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import javafx.scene.layout.Pane;
 
@@ -15,7 +17,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Enemy Manager class that manages all enemy related ideas.
+ * Classes.Enemy Manager class that manages all enemy related ideas.
  */
 public class EnemyManager {
     private final WaveManager waveManager;
@@ -23,7 +25,7 @@ public class EnemyManager {
     private final Map<Enemy, EnemyView> views = new HashMap<>();
 
     /**
-     * Enemy manager constructor.
+     * Classes.Enemy manager constructor.
      * @param waveManager Instantiating a wave manager
      * @param enemyLayer Instantiating an enemy layer pane
      */

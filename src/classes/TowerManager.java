@@ -1,17 +1,18 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
 
+package classes;
 
 import javafx.scene.layout.Pane;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Tower Manager.
+ * Classes.Tower Manager.
  */
 public class TowerManager {
     private List<Tower> towers = new ArrayList<>();
@@ -20,7 +21,7 @@ public class TowerManager {
     private Pane gamepane;
 
     /**
-     * Tower manaager constructor.
+     * Classes.Tower manaager constructor.
      * @param enemies
      * @param pool
      * @param gamepane
@@ -50,7 +51,7 @@ public class TowerManager {
     }
 
     /**
-     * Tower game logic.
+     * Classes.Tower game logic.
      * @param gameTick
      */
     public void step(int gameTick){

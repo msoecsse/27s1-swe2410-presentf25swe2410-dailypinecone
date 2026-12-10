@@ -1,12 +1,14 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
 
+package classes;
+
 /**
- * Drone enemy type, inherits from Enemy.
+ * Drone enemy type, inherits from Classes.Enemy.
  */
 public class DroneEnemy extends Enemy {
     /**

@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import javafx.scene.layout.Pane;
 
@@ -23,7 +25,7 @@ public class GameManager {
     private final Pane gamePane;
     private final Controller controller;
 
-    // Tower and Enemy Managers
+    // Classes.Tower and Classes.Enemy Managers
     private final TowerManager towerManager;
     private final EnemyManager enemyManager;
     private final WaveManager waveManager;
@@ -52,7 +54,7 @@ public class GameManager {
 
         this.enemyManager = new EnemyManager(waveManager, enemyLayer);
 
-        // Towers search the same live list the WaveManager updates.
+        // Towers search the same live list the Classes.WaveManager updates.
         this.towerManager = new TowerManager(waveManager.getEnemies(), projectilePool, gamePane);
 
         // Update hud for lives and wave
@@ -68,7 +70,7 @@ public class GameManager {
     }
 
     /**
-     * Remove Tower.
+     * Remove Classes.Tower.
      * @param tower
      */
     public void removeTower(Tower tower) {
@@ -82,7 +84,7 @@ public class GameManager {
         if (!gameOver) {
             gameTick++;
 
-            // Step for Tower, projectile, enemy, and wave
+            // Step for Classes.Tower, projectile, enemy, and wave
             towerManager.step(gameTick);
             projectilePool.update(DT);
             enemyManager.step();

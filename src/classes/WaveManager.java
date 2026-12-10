@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +35,7 @@ public class WaveManager {
 
     /**
      * Wave Manager constructor.
-     * @param path Path the enemies must follow
+     * @param path Classes.Path the enemies must follow
      * @param startingLives the amount of lives of the player
      */
     public WaveManager(Path path, int startingLives) {

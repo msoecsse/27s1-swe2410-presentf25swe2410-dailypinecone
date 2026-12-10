@@ -1,7 +1,8 @@
+package classes;
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
 
@@ -26,7 +27,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 /**
- * Controller class, handles timeline and button logic.
+ * Classes.Controller class, handles timeline and button logic.
  */
 public class Controller implements Initializable {
     /**
@@ -48,7 +49,7 @@ public class Controller implements Initializable {
     private AnchorPane purchaseMenu;
 
     /*
-     * Tower Locations
+     * Classes.Tower Locations
      */
     @FXML
     private Button towerLoc1;
@@ -70,7 +71,7 @@ public class Controller implements Initializable {
     private Button selectedLocation;
 
     /*
-     * Tower spawn type
+     * Classes.Tower spawn type
      */
     @FXML
     private Button basic;
@@ -86,7 +87,7 @@ public class Controller implements Initializable {
     private Timeline gameTimeLine;
 
     /*
-     * Tower map
+     * Classes.Tower map
      */
     private Map<Button, Tower> placedTowers = new HashMap<>();
 

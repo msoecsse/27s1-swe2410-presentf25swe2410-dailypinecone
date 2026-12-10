@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -11,7 +13,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 
 /**
- * Base Tower Class.
+ * Base Classes.Tower Class.
  */
 public abstract class Tower {
     protected double x;
@@ -26,7 +28,7 @@ public abstract class Tower {
     private Pane towerImageBox;
 
     /**
-     * Tower Constructor.
+     * Classes.Tower Constructor.
      * @param x the x position of the tower
      * @param y the y position of the tower
      * @param attackRange the range of the tower
@@ -79,7 +81,7 @@ public abstract class Tower {
     }
 
     /**
-     * Tower attack.
+     * Classes.Tower attack.
      * @param target the target of the attack
      * @param pool the projectile pool to grab the projectile from
      */

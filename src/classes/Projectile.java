@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -12,9 +14,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Projectile class that handles launching itself, resetting itself, and updating itself.
+ * Classes.Projectile class that handles launching itself, resetting itself, and updating itself.
  */
 public class Projectile {
+    private static final double SIZE = 80;
+    private static final Map<String, Image> IMAGE_CACHE = new HashMap<>();
+
     private double x;
     private double y;
     private double damage;
@@ -22,13 +27,11 @@ public class Projectile {
     private boolean active;
     private Enemy target;
     private final ProjectilePool pool;
-    private static final double SIZE = 80;
-    private static final Map<String, Image> IMAGE_CACHE = new HashMap<>();
     private final ImageView view = new ImageView();
 
     /**
-     * Constructor for a Projectile that assigned it to the ProjectilePool.
-     * @param pool the ProjectilePool the Projectile belongs to
+     * Constructor for a Classes.Projectile that assigned it to the Classes.ProjectilePool.
+     * @param pool the Classes.ProjectilePool the Classes.Projectile belongs to
      */
     public Projectile(ProjectilePool pool) {
         this.pool = pool;
@@ -81,7 +84,7 @@ public class Projectile {
         double distance = Math.sqrt(dx * dx + dy * dy);
         double step = speed * dt;
 
-        // Projectile hitting during this frame (prevents overshooting for large dt)
+        // Classes.Projectile hitting during this frame (prevents overshooting for large dt)
         if (distance <= step) {
             target.takeDamage(damage);
             pool.release(this);
@@ -97,7 +100,7 @@ public class Projectile {
     }
 
     /**
-     * Sets the Projectile as active.
+     * Sets the Classes.Projectile as active.
      */
     public void activate() {
         active = true;

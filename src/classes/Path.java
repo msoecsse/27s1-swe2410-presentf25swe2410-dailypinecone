@@ -1,9 +1,11 @@
 /*
  * Course: SWE-2410-131
  * Date: 12/8/26
- * Project: Tower Defense Object Pool
+ * Project: Classes.Tower Defense Object Pool
  * Names: Connor, Mark, Seth
  */
+
+package classes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,37 +14,62 @@ import java.util.List;
  * An ordered list of waypoints that enemies follow from spawn to exit.
  */
 public class Path {
+    /**
+     * Map Width.
+     */
     public static final double MAP_WIDTH = 1280;
+    /**
+     * Map Height.
+     */
     public static final double MAP_HEIGHT = 720;
 
     private static final double MOCKUP_WIDTH = 620;
     private static final double MOCKUP_HEIGHT = 360;
 
+    private final List<double[]> waypoints = new ArrayList<>();
+
     private void addMockupWaypoint(double mx, double my) {
         addWaypoint(mx * MAP_WIDTH / MOCKUP_WIDTH, my * MAP_HEIGHT / MOCKUP_HEIGHT);
     }
 
-    private final List<double[]> waypoints = new ArrayList<>();
-
+    /**
+     * Add waypoint to path.
+     * @param x
+     * @param y
+     */
     public void addWaypoint(double x, double y) {
         waypoints.add(new double[] {x, y});
     }
 
+    /**
+     * Get Waypoint x.
+     * @param index
+     * @return waypoint x loc.
+     */
     public double getX(int index) {
         return waypoints.get(index)[0];
     }
 
+    /**
+     * Get y loc.
+     * @param index
+     * @return waypoint y loc.
+     */
     public double getY(int index) {
         return waypoints.get(index)[1];
     }
 
+    /**
+     * Number of waypoints.
+     * @return num of waypoints.
+     */
     public int size() {
         return waypoints.size();
     }
 
     /**
-     * Placeholder path for testing. Replace the coordinates with the ones
-     * that match the real map once the map graphics are finalized.
+     * Default path.
+     * @return default path locations.
      */
     public static Path createDefaultPath() {
         Path path = new Path();
