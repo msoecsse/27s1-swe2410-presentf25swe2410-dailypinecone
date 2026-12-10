@@ -112,8 +112,8 @@ public class Controller implements Initializable {
 
     /**
      * Refreshes lives and wave numbers.
-     * @param lives
-     * @param waveNumber
+     * @param lives the number of lives
+     * @param waveNumber the wave number
      */
     public void updateHud(int lives, int waveNumber) {
         life.setText(String.valueOf(Math.max(lives, 0)));
@@ -122,7 +122,7 @@ public class Controller implements Initializable {
 
     /**
      * Open menu, when tower placement button is pressed.
-     * @param event
+     * @param event button press
      */
     public void openMenu(ActionEvent event){
         selectedLocation = (Button) event.getSource();
@@ -131,7 +131,7 @@ public class Controller implements Initializable {
 
     /**
      * Add tower to game pane.
-     * @param event
+     * @param event button press
      */
     public void addTower(ActionEvent event){
         final double offSet = 30;

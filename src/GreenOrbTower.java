@@ -17,8 +17,8 @@ public class GreenOrbTower extends Tower {
 
     /**
      * Constructor.
-     * @param x
-     * @param y
+     * @param x the x position of the tower
+     * @param y the y position of the tower
      */
     public GreenOrbTower(double x, double y) {
         super(x, y,
@@ -28,11 +28,6 @@ public class GreenOrbTower extends Tower {
                 "file:src/images/greenorbturret.png");
     }
 
-    /**
-     * Tower Attack Function.
-     * @param target
-     * @param pool
-     */
     @Override
     public void attack(Enemy target, ProjectilePool pool) {
         Projectile projectile = pool.acquire();

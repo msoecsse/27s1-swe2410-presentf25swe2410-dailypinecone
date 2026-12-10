@@ -27,12 +27,12 @@ public abstract class Tower {
 
     /**
      * Tower Constructor.
-     * @param x
-     * @param y
-     * @param attackRange
-     * @param attackCooldown
-     * @param attackDamage
-     * @param file
+     * @param x the x position of the tower
+     * @param y the y position of the tower
+     * @param attackRange the range of the tower
+     * @param attackCooldown the cooldown between attacks for the tower
+     * @param attackDamage the damage for the tower
+     * @param file the file for the graphic of the tower
      */
     public Tower(double x, double y,
                  double attackRange, double attackCooldown, double attackDamage,
@@ -49,7 +49,7 @@ public abstract class Tower {
 
     /**
      * Create tower graphics.
-     * @param filename
+     * @param filename the filename for the tower graphic
      */
     private void createGraphics(String filename) {
         final int imageWidth = 100;
@@ -80,14 +80,14 @@ public abstract class Tower {
 
     /**
      * Tower attack.
-     * @param target
-     * @param pool
+     * @param target the target of the attack
+     * @param pool the projectile pool to grab the projectile from
      */
     public abstract void attack(Enemy target, ProjectilePool pool);
 
     /**
      * return current target.
-     * @return cureent target
+     * @return current target
      */
     public Enemy getTarget() {
         return target;
@@ -99,7 +99,7 @@ public abstract class Tower {
 
     /**
      * Set target.
-     * @param target
+     * @param target the target of the tower
      */
     public void setTarget(Enemy target){
         this.target = target;

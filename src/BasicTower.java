@@ -17,8 +17,8 @@ public class BasicTower extends Tower {
 
     /**
      * Constructor.
-     * @param x
-     * @param y
+     * @param x the x position of the tower
+     * @param y the y position of the tower
      */
     public BasicTower(double x, double y) {
         super(x, y,
@@ -28,12 +28,6 @@ public class BasicTower extends Tower {
                 "file:src/images/basicturret.png");
     }
 
-
-    /**
-     * Tower Attack Function.
-     * @param target
-     * @param pool
-     */
     @Override
     public void attack(Enemy target, ProjectilePool pool) {
         Projectile projectile = pool.acquire();

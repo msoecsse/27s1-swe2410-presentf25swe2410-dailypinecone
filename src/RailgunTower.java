@@ -18,8 +18,8 @@ public class RailgunTower extends Tower {
 
     /**
      * Constructor.
-     * @param x
-     * @param y
+     * @param x the x position of the tower
+     * @param y the y position of the tower
      */
     public RailgunTower(double x, double y) {
         super(x, y,
@@ -30,11 +30,6 @@ public class RailgunTower extends Tower {
         );
     }
 
-    /**
-     * Tower Attack Function.
-     * @param target
-     * @param pool
-     */
     @Override
     public void attack(Enemy target, ProjectilePool pool) {
         Projectile projectile = pool.acquire();
